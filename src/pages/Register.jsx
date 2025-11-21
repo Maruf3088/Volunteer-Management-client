@@ -6,11 +6,13 @@ import {
   HiOutlineUser,
   HiOutlineEye,
   HiOutlineEyeOff,
+  HiOutlinePhotograph,
 } from "react-icons/hi";
 import { FcGoogle } from "react-icons/fc";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { AuthContext } from "../provider/AuthProvider";
 import toast from "react-hot-toast";
+import { motion } from "framer-motion";
 
 const Register = () => {
   const { createUser, signOutUser, signInWithGoogle, updateUserProfile } =
@@ -67,129 +69,160 @@ const Register = () => {
   };
 
   return (
-    <div className="md:bg-gray-50 min-h-screen flex items-center justify-center pt-16">
-      <div className="flex flex-col lg:flex-row w-full max-w-6xl bg-white md:shadow-2xl rounded-3xl overflow-hidden">
+    <div className="min-h-screen flex items-center justify-center bg-black px-4 pt-24 pb-8 relative overflow-hidden">
+      {/* Ambient Background Glow */}
+      <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
+        <div className="absolute bottom-[-10%] left-[-10%] w-[40%] h-[40%] bg-purple-500/10 blur-[120px] rounded-full" />
+        <div className="absolute top-[-10%] right-[-10%] w-[40%] h-[40%] bg-green-500/10 blur-[120px] rounded-full" />
+      </div>
 
+      <motion.div
+        initial={{ opacity: 0, scale: 0.95 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.5, ease: "easeOut" }}
+        className="flex flex-col md:flex-row w-full max-w-3xl glass-ultra rounded-[2rem] overflow-hidden shadow-2xl border border-white/10 relative z-10"
+      >
         {/* Left Side - Background Image */}
         <div
-          className="hidden lg:block lg:w-1/2 bg-cover bg-center"
+          className="hidden md:block md:w-5/12 bg-cover bg-center relative"
           style={{ backgroundImage: `url(${registerbg})` }}
-        ></div>
+        >
+          <div className="absolute inset-0 bg-black/40 backdrop-blur-[2px]" />
+          <div className="absolute inset-0 flex flex-col justify-center items-center text-white p-8 text-center z-10">
+            <h2 className="text-2xl font-bold mb-3 drop-shadow-lg">Join Us</h2>
+            <p className="text-sm text-white/80">
+              Create an account and start making a positive impact.
+            </p>
+          </div>
+        </div>
 
         {/* Right Side - Form */}
-        <div className="w-full lg:w-1/2 p-8 sm:p-12 flex flex-col justify-center">
-          <h2 className="text-2xl sm:text-3xl font-bold text-gray-800 mb-4 text-center">
-            Create Your Account
-          </h2>
-
-          <p className="text-center text-gray-500 mb-6">
-            <span className="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-medium">
-              Volunteer Access
-            </span>
-            <br />
-            Enter your details to register
-          </p>
+        <div className="w-full md:w-7/12 p-5 md:p-6 flex flex-col justify-center bg-black/40 backdrop-blur-md">
+          <div className="text-center mb-3">
+            <span className="meta-badge small inline-block mb-1.5">Register</span>
+            <h2 className="premium-title text-xl font-bold text-white mb-1">
+              Create Account
+            </h2>
+            <div
+              className="mx-auto mb-2 w-12 h-0.5 rounded-full"
+              style={{
+                background:
+                  "linear-gradient(90deg,var(--accent-end),var(--accent-start))",
+              }}
+            />
+          </div>
 
           {/* Google Sign-in Button */}
           <button
             onClick={handleGoogleBtn}
-            className="w-full mb-5 flex items-center justify-center gap-3 border border-gray-300 py-2 rounded-xl hover:bg-gray-100 transition-colors font-medium"
+            className="w-full mb-3 flex items-center justify-center gap-2 bg-white text-black py-2.5 rounded-xl hover:bg-gray-200 transition-all font-semibold shadow-md text-sm"
           >
-            <FcGoogle size={22} />
-            Sign in with Google
+            <FcGoogle size={18} />
+            Sign up with Google
           </button>
 
-          {/* Form */}
-          <form onSubmit={handleRegisterBtn} className="space-y-4">
+          <div className="flex items-center gap-3 mb-3">
+            <hr className="grow border-white/10" />
+            <span className="text-gray-500 text-[10px] font-medium">OR</span>
+            <hr className="grow border-white/10" />
+          </div>
 
+          {/* Form */}
+          <form onSubmit={handleRegisterBtn} className="space-y-2.5">
             {/* Name */}
-            <div className="relative">
-              <HiOutlineUser className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+            <div className="relative group">
+              <HiOutlineUser className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 group-focus-within:text-green-400 transition-colors text-base" />
               <input
                 type="text"
                 name="name"
                 placeholder="Full Name"
-                className="w-full pl-10 px-4 py-3 border rounded-xl focus:ring-2 focus:ring-green-400 focus:outline-none transition"
+                className="w-full pl-10 px-3 py-2.5 bg-neutral-900/80 text-white placeholder-gray-600 border border-white/5 rounded-xl focus:ring-2 focus:ring-green-500/50 focus:outline-none transition-all text-sm"
                 required
               />
             </div>
 
             {/* Email */}
-            <div className="relative">
-              <HiOutlineMail className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+            <div className="relative group">
+              <HiOutlineMail className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 group-focus-within:text-green-400 transition-colors text-base" />
               <input
                 type="email"
                 name="email"
-                placeholder="Email"
-                className="w-full pl-10 px-4 py-3 border rounded-xl focus:ring-2 focus:ring-green-400 focus:outline-none transition"
+                placeholder="Email Address"
+                className="w-full pl-10 px-3 py-2.5 bg-neutral-900/80 text-white placeholder-gray-600 border border-white/5 rounded-xl focus:ring-2 focus:ring-green-500/50 focus:outline-none transition-all text-sm"
                 required
               />
             </div>
 
             {/* Photo URL */}
-            <input
-              type="text"
-              name="photoUrl"
-              placeholder="Photo URL"
-              className="w-full px-4 py-3 border rounded-xl focus:ring-2 focus:ring-green-400 focus:outline-none transition"
-              required
-            />
+            <div className="relative group">
+              <HiOutlinePhotograph className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 group-focus-within:text-green-400 transition-colors text-base" />
+              <input
+                type="text"
+                name="photoUrl"
+                placeholder="Profile Photo URL"
+                className="w-full pl-10 px-3 py-2.5 bg-neutral-900/80 text-white placeholder-gray-600 border border-white/5 rounded-xl focus:ring-2 focus:ring-green-500/50 focus:outline-none transition-all text-sm"
+                required
+              />
+            </div>
 
             {/* Password */}
-            <div className="relative">
-              <HiOutlineLockClosed className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+            <div className="relative group">
+              <HiOutlineLockClosed className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 group-focus-within:text-green-400 transition-colors text-base" />
               <input
                 type={showPassword ? "text" : "password"}
                 name="password"
                 placeholder="Password"
-                className="w-full pl-10 pr-10 px-4 py-3 border rounded-xl focus:ring-2 focus:ring-green-400 focus:outline-none transition"
+                className="w-full pl-10 pr-10 px-3 py-2.5 bg-neutral-900/80 text-white placeholder-gray-600 border border-white/5 rounded-xl focus:ring-2 focus:ring-green-500/50 focus:outline-none transition-all text-sm"
                 required
               />
               <div
-                className="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer text-gray-500 hover:text-gray-700"
+                className="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer text-gray-500 hover:text-white transition-colors"
                 onClick={() => setShowPassword(!showPassword)}
               >
-                {showPassword ? <HiOutlineEyeOff /> : <HiOutlineEye />}
+                {showPassword ? <HiOutlineEyeOff size={16} /> : <HiOutlineEye size={16} />}
               </div>
             </div>
 
             {/* Re-enter Password */}
-            <div className="relative">
-              <HiOutlineLockClosed className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+            <div className="relative group">
+              <HiOutlineLockClosed className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 group-focus-within:text-green-400 transition-colors text-base" />
               <input
                 type={showRePassword ? "text" : "password"}
                 name="rePassword"
-                placeholder="Re-enter Password"
-                className="w-full pl-10 pr-10 px-4 py-3 border rounded-xl focus:ring-2 focus:ring-green-400 focus:outline-none transition"
+                placeholder="Confirm Password"
+                className="w-full pl-10 pr-10 px-3 py-2.5 bg-neutral-900/80 text-white placeholder-gray-600 border border-white/5 rounded-xl focus:ring-2 focus:ring-green-500/50 focus:outline-none transition-all text-sm"
                 required
               />
               <div
-                className="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer text-gray-500 hover:text-gray-700"
+                className="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer text-gray-500 hover:text-white transition-colors"
                 onClick={() => setShowRePassword(!showRePassword)}
               >
-                {showRePassword ? <HiOutlineEyeOff /> : <HiOutlineEye />}
+                {showRePassword ? <HiOutlineEyeOff size={16} /> : <HiOutlineEye size={16} />}
               </div>
             </div>
 
             {/* Register Button */}
             <button
               type="submit"
-              className="w-full bg-green-500 text-white py-3 rounded-xl hover:bg-green-600 transition-all font-semibold shadow-md hover:shadow-lg"
+              className="btn-liquid w-full py-2.5 rounded-xl font-bold text-sm shadow-lg hover:shadow-green-500/20 mt-1"
             >
               Register
             </button>
 
             {/* Login Link */}
-            <p className="text-center text-gray-500 text-sm mt-2">
+            <p className="text-center text-gray-400 text-[11px] mt-2.5">
               Already have an account?{" "}
-              <Link to="/login" className="text-blue-500 hover:underline font-medium">
+              <Link
+                to="/login"
+                className="text-green-400 hover:text-green-300 font-semibold hover:underline"
+              >
                 Login
               </Link>
             </p>
           </form>
-        </div>
-      </div>
-    </div>
+        </div >
+      </motion.div >
+    </div >
   );
 };
 

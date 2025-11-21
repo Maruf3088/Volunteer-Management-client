@@ -1,7 +1,14 @@
 import axios from "axios";
 import React, { useEffect, useState } from "react";
 import toast from "react-hot-toast";
-import { FaEnvelope, FaFileAlt, FaMapMarkerAlt, FaUser, FaLink, FaGlobe } from "react-icons/fa";
+import {
+  FaEnvelope,
+  FaFileAlt,
+  FaMapMarkerAlt,
+  FaUser,
+  FaLink,
+  FaGlobe,
+} from "react-icons/fa";
 import { MdOutlineCancel, MdPending, MdDone, MdClose } from "react-icons/md";
 import { Link, useParams } from "react-router-dom";
 
@@ -17,7 +24,7 @@ const Aplicants = () => {
         );
         setAplicants(data);
       } catch (error) {
-         console.log(error.message);
+        console.log(error.message);
       }
     };
     fetchData();
@@ -90,13 +97,13 @@ const Aplicants = () => {
 
   return (
     <div className="container mx-auto pt-28 pb-20 min-h-[75vh]">
-      <h1 className="text-4xl font-bold mb-6 text-green-700">
+      <h1 className="text-4xl font-bold mb-6 text-base-content">
         Applicants ({aplicants.length})
       </h1>
 
-      <div className="overflow-x-auto bg-white shadow-2xl rounded-2xl border border-gray-200">
+      <div className="overflow-x-auto bg-base-100 shadow-2xl rounded-2xl border border-base-200 glass">
         <table className="table w-full">
-          <thead className="bg-green-100 text-green-700 text-lg font-semibold">
+          <thead className="bg-base-200 text-base-content text-lg font-semibold">
             <tr>
               <th>Volunteer Info</th>
               <th>Post Info</th>
@@ -111,17 +118,17 @@ const Aplicants = () => {
             {aplicants.map((aplicant) => (
               <tr
                 key={aplicant._id}
-                className="hover:bg-gray-100 transition duration-200"
+                className="hover:bg-base-200/40 transition duration-200"
               >
                 {/* Volunteer Info */}
                 <td>
                   <div className="flex flex-col gap-1">
-                    <p className="font-bold text-lg text-gray-800 flex items-center gap-2">
+                    <p className="font-bold text-lg text-base-content flex items-center gap-2">
                       <FaUser className="text-green-600" />
                       {aplicant.volunteer.volunteerName}
                     </p>
 
-                    <p className="flex items-center gap-2 text-sm text-gray-500">
+                    <p className="flex items-center gap-2 text-sm text-base-content/80">
                       <FaEnvelope className="text-blue-600" />
                       {aplicant.volunteer.volunteerEmail}
                     </p>
@@ -133,12 +140,12 @@ const Aplicants = () => {
                   <div className="flex flex-col gap-1">
                     <Link
                       to={`/volunteer-post-details/${aplicant.postId}`}
-                      className="font-bold text-lg text-gray-800 hover:text-green-600 duration-200"
+                      className="font-bold text-lg text-base-content hover:text-green-600 duration-200"
                     >
                       {aplicant.title}
                     </Link>
 
-                    <p className="flex items-center gap-2 text-sm text-gray-500">
+                    <p className="flex items-center gap-2 text-sm text-base-content/80">
                       <FaMapMarkerAlt className="text-red-500" />
                       {aplicant.location}
                     </p>
@@ -180,7 +187,7 @@ const Aplicants = () => {
 
                 {/* Suggestion */}
                 <td>
-                  <p className="text-gray-600 text-sm leading-6 max-w-xs">
+                  <p className="text-base-content/80 text-sm leading-6 max-w-xs">
                     {aplicant.suggestion}
                   </p>
                 </td>
@@ -195,9 +202,7 @@ const Aplicants = () => {
                       handleStatusChange(aplicant._id, e.target.value)
                     }
                   >
-                    <option value="pending">
-                      ⌛ Pending
-                    </option>
+                    <option value="pending">⌛ Pending</option>
                     <option value="accepted" className="text-green-600">
                       ✔ Accepted
                     </option>

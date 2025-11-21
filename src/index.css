@@ -1,2 +1,361 @@
 @import "tailwindcss";
 @plugin "daisyui";
+
+/* Custom UI helpers for dark mode, glass effect and floating navbar */
+:root {
+  --glass-bg: rgba(255, 255, 255, 0.06);
+  --glass-border: rgba(255, 255, 255, 0.08);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --glass-bg: rgba(255, 255, 255, 0.04);
+    --glass-border: rgba(255, 255, 255, 0.06);
+  }
+}
+
+.glass {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--glass-border);
+}
+
+
+
+/* Loading z-index utility */
+.z-60 {
+  z-index: 60;
+}
+
+/* App background + theme overrides so toggle works even if daisyUI themes differ */
+/* App background + theme overrides */
+:root {
+  --app-bg: #f8fafc;
+  /* Slate-50 for a clean light mode */
+  --app-text: #0f172a;
+
+  /* Light Mode Glass Variables - Increased Transparency */
+  --glass-bg: rgba(255, 255, 255, 0.4);
+  /* Reduced from 0.7 to 0.4 */
+  --glass-border: rgba(255, 255, 255, 0.5);
+  --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+  --glass-text: #1e293b;
+}
+
+[data-theme="dark"] {
+  --app-bg: #000000;
+  /* Pure Matte Black */
+  --app-text: #f1f5f9;
+
+  /* Dark Mode Glass Variables - Matte Stealth */
+  --glass-bg: rgba(10, 10, 10, 0.85);
+  /* High opacity, very dark for matte feel */
+  --glass-border: rgba(255, 255, 255, 0.06);
+  /* Very subtle border */
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
+  /* Deep shadow */
+  --glass-text: #f8fafc;
+}
+
+/* Professional Glass Utility */
+.glass-pro {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  /* Increased blur for better effect with lower opacity */
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  color: var(--glass-text);
+  transition: all 0.3s ease-in-out;
+}
+
+/* Floating navbar spacing */
+.floating-nav {
+  top: 0.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 2rem);
+  max-width: 1200px;
+  /* border-radius removed to allow rounded-full to take precedence */
+}
+
+body {
+  background-color: var(--app-bg) !important;
+  color: var(--app-text) !important;
+}
+
+/* Smooth scrolling for in-page anchors and programmatic scrolls */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Ensure pages start at the top (no automatic top padding) */
+.page-start-top {
+  padding-top: 0 !important;
+  margin-top: 0 !important;
+}
+
+/* Reveal animation for sections */
+.reveal {
+  transform: translateY(12px);
+  opacity: 0;
+  transition: transform 560ms cubic-bezier(0.22, 0.9, 0.35, 1),
+    opacity 560ms ease;
+}
+
+.reveal.in {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Slightly stronger glass for section cards */
+.glass-strong {
+  background: rgba(255, 255, 255, 0.06);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Premium UI helpers */
+:root {
+  --accent-start: #34d399;
+  /* green */
+  --accent-end: #60a5fa;
+  /* blue */
+  --badge-gradient: linear-gradient(90deg,
+      var(--accent-start),
+      var(--accent-end));
+}
+
+.premium-card {
+  border-radius: 1rem;
+  box-shadow: 0 8px 30px rgba(2, 6, 23, 0.08);
+  transition: transform 260ms ease, box-shadow 260ms ease;
+}
+
+.premium-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 50px rgba(2, 6, 23, 0.12);
+}
+
+.premium-title {
+  font-weight: 800;
+  font-size: 1.375rem;
+  letter-spacing: -0.01em;
+  background: var(--badge-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+}
+
+.premium-subtitle {
+  color: rgba(15, 23, 42, 0.7);
+  font-weight: 600;
+}
+
+.meta-badge {
+  display: inline-block;
+  padding: 0.28rem 0.6rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: 0.75rem;
+  background: linear-gradient(90deg,
+      rgba(52, 211, 153, 0.1),
+      rgba(96, 165, 250, 0.08));
+  color: var(--app-text);
+  box-shadow: 0 6px 18px rgba(2, 6, 23, 0.06);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  z-index: 40;
+}
+
+/* Theme-aware soft badge adjustments */
+[data-theme="light"] .meta-badge {
+  background: linear-gradient(90deg,
+      rgba(52, 211, 153, 0.09),
+      rgba(96, 165, 250, 0.06));
+  color: #0f172a;
+  border: 1px solid rgba(15, 23, 42, 0.04);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+}
+
+[data-theme="dark"] .meta-badge {
+  background: linear-gradient(90deg,
+      rgba(52, 211, 153, 0.06),
+      rgba(96, 165, 250, 0.05));
+  color: rgba(230, 238, 248, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  box-shadow: 0 6px 14px rgba(2, 6, 23, 0.2);
+}
+
+.meta-badge.small {
+  padding: 0.2rem 0.45rem;
+  font-size: 0.72rem;
+}
+
+.premium-btn {
+  background: var(--badge-gradient);
+  color: #fff !important;
+  border: none !important;
+  box-shadow: 0 12px 30px rgba(3, 105, 161, 0.12);
+}
+
+.premium-btn:hover {
+  transform: translateY(-2px);
+}
+
+.premium-input {
+  background: linear-gradient(180deg,
+      rgba(255, 255, 255, 0.02),
+      rgba(255, 255, 255, 0.01));
+  border-radius: 0.6rem;
+  padding: 0.5rem;
+}
+
+[data-theme="dark"] .premium-subtitle {
+  color: rgba(230, 238, 248, 0.8);
+}
+
+/* Liquid Glass Button - iOS Style */
+.btn-liquid {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  color: white;
+  border-radius: 9999px;
+  /* Full pill */
+  transition: all 0.3s ease;
+}
+
+.btn-liquid:hover {
+  background: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+  transform: scale(1.05);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Ultra Transparent Navbar Override */
+.glass-ultra {
+  background: rgba(255, 255, 255, 0.01) !important;
+  /* Clean white tint */
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  /* Crisper border */
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03) !important;
+  /* Minimal shadow */
+}
+
+/* Animated Background Orbs - EXTREME DRAMATIC Premium Animation */
+@keyframes float-slow {
+  0% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+
+  25% {
+    transform: translate(150px, -120px) rotate(90deg) scale(1.3);
+  }
+
+  50% {
+    transform: translate(-80px, 150px) rotate(180deg) scale(0.7);
+  }
+
+  75% {
+    transform: translate(120px, -60px) rotate(270deg) scale(1.15);
+  }
+
+  100% {
+    transform: translate(0, 0) rotate(360deg) scale(1);
+  }
+}
+
+@keyframes float-medium {
+  0% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+
+  33% {
+    transform: translate(-180px, 140px) rotate(-120deg) scale(1.4);
+  }
+
+  66% {
+    transform: translate(160px, -100px) rotate(120deg) scale(0.6);
+  }
+
+  100% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes float-fast {
+  0% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+  }
+
+  25% {
+    transform: translate(-140px, 140px) scale(1.5) rotate(60deg);
+  }
+
+  50% {
+    transform: translate(140px, -140px) scale(0.5) rotate(120deg);
+  }
+
+  75% {
+    transform: translate(-100px, 100px) scale(1.2) rotate(180deg);
+  }
+
+  100% {
+    transform: translate(0, 0) scale(1) rotate(240deg);
+  }
+}
+
+@keyframes pulse-glow {
+
+  0%,
+  100% {
+    opacity: 0.5;
+    filter: blur(80px);
+  }
+
+  50% {
+    opacity: 0.9;
+    filter: blur(140px);
+  }
+}
+
+@keyframes wave-motion {
+
+  0%,
+  100% {
+    transform: translateY(0) translateX(0);
+  }
+
+  25% {
+    transform: translateY(-50px) translateX(30px);
+  }
+
+  50% {
+    transform: translateY(50px) translateX(-30px);
+  }
+
+  75% {
+    transform: translateY(-30px) translateX(50px);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 8s ease-in-out infinite, pulse-glow 4s ease-in-out infinite, wave-motion 6s ease-in-out infinite;
+}
+
+.animate-float-medium {
+  animation: float-medium 6s ease-in-out infinite, pulse-glow 3s ease-in-out infinite, wave-motion 5s ease-in-out infinite;
+}
+
+.animate-float-fast {
+  animation: float-fast 5s ease-in-out infinite, pulse-glow 2.5s ease-in-out infinite, wave-motion 4s ease-in-out infinite;
+}

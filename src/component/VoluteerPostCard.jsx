@@ -1,6 +1,7 @@
 import axios from "axios";
 import React, { useEffect, useState } from "react";
 import VolunteerSinglePostCard from "./VolunteerSinglePostCard";
+import Animated from "./Animated";
 import { Link } from "react-router-dom";
 
 const VoluteerPostCard = () => {
@@ -33,12 +34,18 @@ const VoluteerPostCard = () => {
   }
 
   return (
-    <div className="container mx-auto py-5">
-      <div className="text-center">
-        <h1 className="text-2xl md:text-4xl font-bold mb-2">
-          Join Hands, Change Lives
-        </h1>
-        <p className="text-gray-800">
+    <Animated className="container mx-auto py-5">
+      <div className="text-center mb-6">
+        <span className="meta-badge small inline-block mb-3">Featured</span>
+        <h1 className="premium-title mb-2">Join Hands, Change Lives</h1>
+        <div
+          className="mx-auto mt-3 mb-4 w-28 h-1 rounded-full"
+          style={{
+            background:
+              "linear-gradient(90deg,var(--accent-end),var(--accent-start))",
+          }}
+        />
+        <p className="premium-subtitle max-w-2xl mx-auto">
           Browse volunteer needs and be part of meaningful community impact.
         </p>
       </div>
@@ -49,15 +56,15 @@ const VoluteerPostCard = () => {
         ))}
       </div>
 
-      <div className="w-full flex justify-center mt-5">
+      <div className="w-full flex justify-center mt-8">
         <Link
           to={"/all-volunteer-post"}
-          className="btn bg-green-400 text-white mx-auto"
+          className="btn-liquid px-8 py-3 rounded-full text-lg font-semibold shadow-lg hover:shadow-xl transition-all duration-300"
         >
           See All Posts
         </Link>
       </div>
-    </div>
+    </Animated>
   );
 };
 

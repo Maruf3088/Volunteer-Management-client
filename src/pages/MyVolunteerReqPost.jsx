@@ -13,7 +13,9 @@ const MyVolunteerReqPost = () => {
     const fetchData = async () => {
       try {
         const { data } = await axios.get(
-          `${import.meta.env.VITE_API_URL}/volunteerAplications?email=${user.email}`
+          `${import.meta.env.VITE_API_URL}/volunteerAplications?email=${
+            user.email
+          }`
         );
         setPosts(data);
       } catch (error) {
@@ -62,7 +64,7 @@ const MyVolunteerReqPost = () => {
 
   return (
     <div className="mt-20 container mx-auto px-3 md:px-4 lg:px-0">
-      <h1 className="text-2xl md:text-4xl font-bold mb-6 flex items-center gap-3 flex-wrap">
+      <h1 className="text-2xl md:text-4xl font-semibold mb-6 flex items-center gap-3 flex-wrap text-base-content">
         My Volunteer Request Posts
         <span className="badge badge-success badge-soft px-3 py-2 text-green-400 text-sm">
           Total: {posts.length}
@@ -70,15 +72,15 @@ const MyVolunteerReqPost = () => {
       </h1>
 
       {posts.length === 0 && (
-        <p className="text-center py-10 text-gray-500 text-base md:text-lg">
+        <p className="text-center py-10 text-base-content/80 text-base md:text-lg">
           No volunteer request posts found.
         </p>
       )}
 
       {/* Desktop Table */}
-      <div className="hidden md:block overflow-hidden shadow-lg rounded-xl border border-gray-200">
+      <div className="hidden md:block overflow-hidden shadow-lg rounded-xl border border-base-200 bg-base-100">
         <table className="table w-full">
-          <thead className="bg-gray-100 text-gray-700 text-sm md:text-base">
+          <thead className="bg-base-200 text-base-content text-sm md:text-base">
             <tr>
               <th className="py-3">Post Title</th>
               <th>Category</th>
@@ -91,8 +93,11 @@ const MyVolunteerReqPost = () => {
 
           <tbody>
             {posts.map((post) => (
-              <tr key={post._id} className="hover:bg-gray-50 transition border-b">
-                <td className="py-3 font-semibold text-gray-900">
+              <tr
+                key={post._id}
+                className="hover:bg-base-200/40 transition border-b"
+              >
+                <td className="py-3 font-semibold text-base-content">
                   <Link
                     to={`/volunteer-post-details/${post.postId}`}
                     className="hover:text-blue-600 transition"
@@ -100,7 +105,9 @@ const MyVolunteerReqPost = () => {
                     {post.title}
                   </Link>
                 </td>
-                <td className="text-gray-600 font-medium capitalize">{post.category}</td>
+                <td className="text-base-content/80 font-medium capitalize">
+                  {post.category}
+                </td>
                 <td>
                   <span
                     className={`badge  px-3 py-2 text-sm capitalize ${
@@ -116,15 +123,15 @@ const MyVolunteerReqPost = () => {
                 </td>
                 <td>
                   <div className="flex flex-col">
-                    <span className="font-medium text-gray-800">
+                    <span className="font-medium text-base-content">
                       {post.organizer.organizerName}
                     </span>
-                    <span className="text-xs text-gray-500 truncate w-36 md:w-auto">
+                    <span className="text-xs text-base-content/70 truncate w-36 md:w-auto">
                       {post.organizer.organizerEmail}
                     </span>
                   </div>
                 </td>
-                <td className="text-gray-700 font-medium">
+                <td className="text-base-content/85 font-medium">
                   {new Date(post.deadline).toLocaleDateString()}
                 </td>
                 <td>
@@ -155,12 +162,14 @@ const MyVolunteerReqPost = () => {
         {posts.map((post) => (
           <div
             key={post._id}
-            className="border rounded-xl p-4 shadow hover:shadow-lg transition"
+            className="border rounded-xl p-4 shadow hover:shadow-lg transition bg-base-100 border-base-200 glass"
           >
             <div className="flex justify-between items-start">
               <div>
-                <h2 className="font-semibold text-lg">{post.title}</h2>
-                <p className="text-gray-500 text-sm">{post.category}</p>
+                <h2 className="font-semibold text-lg text-base-content">
+                  {post.title}
+                </h2>
+                <p className="text-base-content/80 text-sm">{post.category}</p>
               </div>
               <span
                 className={`badge px-3 py-1 text-sm capitalize ${
@@ -175,13 +184,19 @@ const MyVolunteerReqPost = () => {
               </span>
             </div>
 
-            <div className="mt-3 text-gray-600 text-sm">
+            <div className="mt-3 text-base-content/80 text-sm">
               <p>
                 Organizer:{" "}
-                <span className="font-medium">{post.organizer.organizerName}</span>
+                <span className="font-medium">
+                  {post.organizer.organizerName}
+                </span>
               </p>
-              <p>Email: {post.organizer.organizerEmail}</p>
-              <p>Deadline: {new Date(post.deadline).toLocaleDateString()}</p>
+              <p className="text-base-content/80">
+                Email: {post.organizer.organizerEmail}
+              </p>
+              <p className="text-base-content/80">
+                Deadline: {new Date(post.deadline).toLocaleDateString()}
+              </p>
             </div>
 
             <div className="mt-4 flex gap-2 flex-wrap">

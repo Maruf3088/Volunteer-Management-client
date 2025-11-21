@@ -1,8 +1,14 @@
 import React from "react";
+import Animated from "./Animated";
 
 const Footer = () => {
   return (
-    <footer className="footer footer-horizontal footer-center bg-base-200 text-base-content rounded p-10">
+    <Animated className="">
+      <footer className="footer footer-horizontal footer-center  text-base-content rounded p-10">
+      <div className="w-full text-center mb-4">
+        <span className="meta-badge small inline-block mb-2">Connect</span>
+        <h3 className="premium-title text-sm">Stay Connected</h3>
+      </div>
       <nav className="grid grid-flow-col gap-4">
         <a className="link link-hover">About us</a>
         <a className="link link-hover">Contact</a>
@@ -52,7 +58,8 @@ const Footer = () => {
           Industries Ltd
         </p>
       </aside>
-    </footer>
+      </footer>
+    </Animated>
   );
 };
 

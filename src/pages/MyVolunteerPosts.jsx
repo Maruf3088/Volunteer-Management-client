@@ -12,8 +12,7 @@ import MyVolunteerReqPost from "./MyVolunteerReqPost";
 -------------------------------------------------- */
 const VolunteerPostCard = ({ post, modernDelete }) => {
   return (
-    <div className="bg-white rounded-2xl shadow-md hover:shadow-2xl border border-gray-100 transition duration-300 overflow-hidden group">
-      
+    <div className="bg-base-100 rounded-2xl shadow-md border border-base-200 transition duration-300 overflow-hidden group premium-card glass-strong">
       {/* Thumbnail */}
       <div className="relative w-full h-52 overflow-hidden">
         <img
@@ -29,30 +28,34 @@ const VolunteerPostCard = ({ post, modernDelete }) => {
 
       {/* Content */}
       <div className="p-6 space-y-4">
+        {/* Badge above title */}
+        <div className="mb-2">
+          <span className="meta-badge">{post.category}</span>
+        </div>
 
         {/* Title */}
-        <h2 className="text-2xl font-bold text-gray-900 hover:text-blue-600 transition">
+        <h2 className="premium-title hover:opacity-95 transition">
           {post.title}
         </h2>
 
         {/* Description */}
-        <p className="text-gray-600 leading-relaxed">
+        <p className="text-base-content/80 leading-relaxed">
           {post.description.slice(0, 120)}...
         </p>
 
         {/* Info Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-          <p className="flex items-center gap-2 text-gray-700">
+          <p className="flex items-center gap-2 text-base-content/85">
             <FaMapMarkerAlt className="text-indigo-600" />
             <span>{post.location}</span>
           </p>
 
-          <p className="flex items-center gap-2 text-gray-700">
+          <p className="flex items-center gap-2 text-base-content/85">
             <FaUsers className="text-green-600" />
             <span>{post.volunteersNeeded} Volunteers</span>
           </p>
 
-          <p className="text-gray-700 col-span-2">
+          <p className="text-base-content/85 col-span-2">
             <span className="font-medium">Deadline:</span>{" "}
             {format(new Date(post.deadline), "PPP")}
           </p>
@@ -63,12 +66,16 @@ const VolunteerPostCard = ({ post, modernDelete }) => {
           <img
             src={post.organizer.photo}
             alt={post.organizer.name}
-            className="w-14 h-14 rounded-full border border-gray-300 shadow"
+            className="w-14 h-14 rounded-full border border-base-200 shadow"
           />
 
           <div>
-            <p className="font-semibold text-gray-900">{post.organizer.name}</p>
-            <p className="text-sm text-gray-500">{post.organizer.email}</p>
+            <p className="font-semibold text-base-content">
+              {post.organizer.name}
+            </p>
+            <p className="text-sm text-base-content/80">
+              {post.organizer.email}
+            </p>
           </div>
         </div>
 
@@ -102,7 +109,6 @@ const VolunteerPostCard = ({ post, modernDelete }) => {
             Delete
           </button>
         </div>
-         
       </div>
     </div>
   );
@@ -177,11 +183,13 @@ const MyVolunteerPosts = () => {
   }
 
   return (
-    <div className="pt-28 pb-16 container mx-auto min-h-[80vh] px-4">
+    <div className="pt-40 pb-16 container mx-auto min-h-[80vh] px-4">
       {/* Page Heading */}
-      <h1 className="text-2xl md:text-4xl font-bold mb-10 text-gray-900">
-        My Volunteer Posts{" "}
-        <span className="text-green-400 badge badge-soft badge-success">Total:{posts.length}</span>
+      <h1 className="text-2xl md:text-4xl font-semibold mb-8">
+        My Volunteer Posts
+        <span className="ml-3 badge badge-soft badge-success" style={{ verticalAlign: "middle" }}>
+          Total: {posts.length}
+        </span>
       </h1>
 
       {/* Posts Grid */}

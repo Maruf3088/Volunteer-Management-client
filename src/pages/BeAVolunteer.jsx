@@ -3,12 +3,7 @@ import { AuthContext } from "../provider/AuthProvider";
 import { useNavigate, useParams } from "react-router-dom";
 import axios from "axios";
 import toast from "react-hot-toast";
-import {
-  FaUser,
-  FaEnvelope,
-  FaMapMarkerAlt,
-  FaListUl,
-} from "react-icons/fa";
+import { FaUser, FaEnvelope, FaMapMarkerAlt, FaListUl } from "react-icons/fa";
 import { MdCategory, MdDateRange, MdPeople } from "react-icons/md";
 
 const BeAVolunteer = () => {
@@ -65,7 +60,7 @@ const BeAVolunteer = () => {
       );
       postReq = data;
     } catch (error) {
-        console.log(error.message);
+      console.log(error.message);
     }
 
     // Duplicate check
@@ -99,7 +94,7 @@ const BeAVolunteer = () => {
       navigate("/my-volunteer-posts");
       toast.success("Request Sent!");
     } catch (error) {
-       console.log(error.message);
+      console.log(error.message);
     }
   };
 
@@ -112,31 +107,44 @@ const BeAVolunteer = () => {
   }
 
   return (
-    <div className="min-h-screen bg-linear-to-b from-green-50 to-white py-30 px-4">
+    <div className="min-h-screen py-30 px-4">
       {/* HEADER */}
       <div className="text-center mb-12">
-        <h1 className="text-4xl md:text-5xl font-bold text-green-600">
-          Become a Volunteer
-        </h1>
-        <p className="text-gray-600 mt-3 text-base md:text-lg max-w-2xl mx-auto">
+        <span className="meta-badge small inline-block mb-3">Apply</span>
+        <h1 className="premium-title text-green-600">Become a Volunteer</h1>
+        <div
+          className="mx-auto mt-3 mb-4 w-28 h-1 rounded-full"
+          style={{
+            background:
+              "linear-gradient(90deg,var(--accent-start),var(--accent-end))",
+          }}
+        />
+        <p className="premium-subtitle mt-3 text-base md:text-lg max-w-2xl mx-auto">
           Review event details and submit your volunteer request.
         </p>
       </div>
 
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* LEFT SIDE */}
-        <div className="lg:col-span-2 bg-white p-6 md:p-10 rounded-2xl shadow-xl border">
-          <img
-            src={post.thumbnail}
-            className="w-full h-60 md:h-80 object-cover rounded-xl mb-6 shadow"
-          />
+        <div className="lg:col-span-2 bg-base-100 p-6 md:p-10 rounded-2xl shadow-xl border border-base-200 glass-strong premium-card">
+          <div className="relative rounded-xl overflow-hidden mb-6">
+            <img
+              src={post.thumbnail}
+              className="w-full h-60 md:h-80 object-cover rounded-xl shadow-lg"
+              alt="event"
+            />
+            <div className="absolute left-4 top-4 px-3 py-1 rounded-full bg-linear-to-r from-green-400 to-teal-300 text-white text-sm font-semibold shadow-md">
+              {post.category}
+            </div>
+            <div className="absolute left-0 bottom-0 right-0 h-20 bg-linear-to-t from-black/40 via-transparent rounded-b-xl" />
+          </div>
 
           {/* INFO BOX */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 bg-green-50 p-5 rounded-xl mb-8 shadow">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 bg-base-200/40 p-6 rounded-xl mb-8 glass-strong shadow-inner">
             <div className="flex gap-3 items-cen">
               <FaListUl className="text-green-700 text-xl mt-1" />
               <div>
-                <h3 className="font-bold text-gray-700">Event Title</h3>
+                <h3 className="font-bold text-base-content">Event Title</h3>
                 <p>{post.title}</p>
               </div>
             </div>
@@ -144,57 +152,63 @@ const BeAVolunteer = () => {
             <div className="flex gap-3 items-start">
               <MdCategory className="text-green-700 text-xl mt-1" />
               <div>
-                <h3 className="font-bold text-gray-700">Category</h3>
-                <p>{post.category}</p>
+                <h3 className="font-bold text-base-content">Category</h3>
+                <p className="text-base-content/85">{post.category}</p>
               </div>
             </div>
 
             <div className="flex gap-3 items-start">
               <FaMapMarkerAlt className="text-green-700 text-xl mt-1" />
               <div>
-                <h3 className="font-bold text-gray-700">Location</h3>
-                <p>{post.location}</p>
+                <h3 className="font-bold text-base-content">Location</h3>
+                <p className="text-base-content/85">{post.location}</p>
               </div>
             </div>
 
             <div className="flex gap-3 items-start">
               <MdPeople className="text-green-700 text-xl mt-1" />
               <div>
-                <h3 className="font-bold text-gray-700">Volunteers Needed</h3>
-                <p>{post.volunteersNeeded}</p>
+                <h3 className="font-bold text-base-content">
+                  Volunteers Needed
+                </h3>
+                <p className="text-base-content/85">{post.volunteersNeeded}</p>
               </div>
             </div>
 
             <div className="flex gap-3 items-start">
               <MdDateRange className="text-green-700 text-xl mt-1" />
               <div>
-                <h3 className="font-bold text-gray-700">Deadline</h3>
-                <p>{new Date(post.deadline).toLocaleDateString()}</p>
+                <h3 className="font-bold text-base-content">Deadline</h3>
+                <p className="text-base-content/85">
+                  {new Date(post.deadline).toLocaleDateString()}
+                </p>
               </div>
             </div>
 
             <div className="flex gap-3 items-start">
               <FaUser className="text-green-700 text-xl mt-1" />
               <div>
-                <h3 className="font-bold text-gray-700">Organizer</h3>
-                <p>{post.organizer.name}</p>
-                <p className="text-gray-500 text-sm">{post.organizer.email}</p>
+                <h3 className="font-bold text-base-content">Organizer</h3>
+                <p className="text-base-content/90">{post.organizer.name}</p>
+                <p className="text-base-content/70 text-sm">
+                  {post.organizer.email}
+                </p>
               </div>
             </div>
           </div>
 
           {/* DESCRIPTION */}
           <div className="mb-8">
-            <h2 className="text-2xl font-bold text-green-700 mb-2">
-              About the Event
-            </h2>
-            <p className="text-gray-700">{post.description}</p>
+            <div className="flex items-center justify-between mb-3">
+              <h2 className="text-xl font-bold">About the Event</h2>
+              <span className="meta-badge">{post.category}</span>
+            </div>
+            <p className="text-base-content/90">{post.description}</p>
           </div>
         </div>
-
         {/* RIGHT SIDE FORM */}
-        <div className="bg-white p-6 md:p-8 rounded-2xl shadow-xl border sticky top-10 h-fit">
-          <h2 className="text-2xl font-bold text-green-700 mb-6">
+        <div className="bg-base-100/60 p-6 md:p-8 rounded-2xl shadow-xl border border-base-200 sticky top-10 h-fit glass-strong premium-card">
+          <h2 className="text-2xl font-bold text-base-content mb-6">
             Submit Your Request
           </h2>
 
@@ -221,9 +235,11 @@ const BeAVolunteer = () => {
 
             {/* User Name */}
             <div>
-              <label className="font-semibold text-gray-700">Your Name</label>
+              <label className="font-semibold text-base-content mb-2 block">
+                Your Name
+              </label>
               <input
-                className="input input-bordered w-full bg-gray-100"
+                className="input input-bordered w-full bg-transparent border-base-200 text-base-content premium-input"
                 readOnly
                 value={user?.displayName}
               />
@@ -231,9 +247,11 @@ const BeAVolunteer = () => {
 
             {/* User Email */}
             <div>
-              <label className="font-semibold text-gray-700">Your Email</label>
+              <label className="font-semibold text-base-content mb-2 block">
+                Your Email
+              </label>
               <input
-                className="input input-bordered w-full bg-gray-100"
+                className="input input-bordered w-full bg-transparent border-base-200 text-base-content premium-input"
                 readOnly
                 value={user?.email}
               />
@@ -241,52 +259,60 @@ const BeAVolunteer = () => {
 
             {/* Resume URL (required) */}
             <div>
-              <label className="font-semibold text-gray-700">Resume URL *</label>
+              <label className="font-semibold text-base-content mb-2 block">
+                Resume URL *
+              </label>
               <input
                 name="resume"
                 required
                 type="url"
                 placeholder="https://drive.google.com/your_resume"
-                className="input input-bordered w-full"
+                className="input input-bordered w-full bg-transparent border-base-200 text-base-content premium-input"
               />
             </div>
 
             {/* LinkedIn URL */}
             <div>
-              <label className="font-semibold text-gray-700">LinkedIn URL</label>
+              <label className="font-semibold text-base-content mb-2 block">
+                LinkedIn URL
+              </label>
               <input
                 name="linkedin"
                 type="url"
                 placeholder="https://linkedin.com/in/username"
-                className="input input-bordered w-full"
+                className="input input-bordered w-full bg-transparent border-base-200 text-base-content premium-input"
               />
             </div>
 
             {/* Portfolio URL */}
             <div>
-              <label className="font-semibold text-gray-700">Portfolio URL</label>
+              <label className="font-semibold text-base-content mb-2 block">
+                Portfolio URL
+              </label>
               <input
                 name="portfolio"
                 type="url"
                 placeholder="https://yourportfolio.com"
-                className="input input-bordered w-full"
+                className="input input-bordered w-full bg-transparent border-base-200 text-base-content premium-input"
               />
             </div>
 
             {/* Suggestion */}
             <div>
-              <label className="font-semibold text-gray-700">Suggestion</label>
+              <label className="font-semibold text-base-content mb-2 block">
+                Suggestion
+              </label>
               <textarea
                 name="suggestion"
                 required
                 placeholder="Write your suggestion..."
-                className="textarea textarea-bordered w-full h-28"
+                className="textarea textarea-bordered w-full h-28 bg-transparent border-base-200 text-base-content premium-input"
               ></textarea>
             </div>
 
             <button
               type="submit"
-              className="btn btn-success w-full text-lg shadow-md"
+              className="btn w-full text-lg shadow-md premium-btn py-3 rounded-full"
             >
               Request to Volunteer
             </button>

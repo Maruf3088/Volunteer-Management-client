@@ -1,4 +1,5 @@
 import React from "react";
+import Animated from "./Animated";
 // Import Swiper React components
 import { Swiper, SwiperSlide } from "swiper/react";
 // Import Swiper styles
@@ -14,7 +15,8 @@ import Slider from "./Slider";
 
 const Banner = () => {
   return (
-    <div className="">
+    <Animated className="">
+      <div className="">
       <Swiper
         spaceBetween={0}
         centeredSlides={true}
@@ -54,7 +56,8 @@ const Banner = () => {
           />
         </SwiperSlide>
       </Swiper>
-    </div>
+      </div>
+    </Animated>
   );
 };
 

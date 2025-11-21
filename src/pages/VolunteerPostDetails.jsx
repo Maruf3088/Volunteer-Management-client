@@ -36,7 +36,7 @@ const VolunteerPostDetails = () => {
     );
 
   return (
-    <div className="min-h-screen pb-20 bg-linear-to-b from-blue-50 to-white">
+    <div className="min-h-screen pb-20">
       {/* 🔵 Hero Section */}
       <div className="relative h-[350px] md:h-[350px] w-full">
         <img
@@ -64,37 +64,43 @@ const VolunteerPostDetails = () => {
 
       {/* Main Content */}
       <div className="container mx-auto px-4 -mt-8">
-        <div className="bg-white backdrop-blur-xl shadow-2xl rounded-3xl p-8 md:p-10 border border-gray-200">
+        <div className="bg-base-100 backdrop-blur-xl shadow-2xl rounded-3xl p-8 md:p-10 border border-base-200 glass-strong">
           {/* Description */}
           <div className="mb-6">
-            <h2 className="text-2xl font-semibold mb-2">About This Opportunity</h2>
-            <p className="text-gray-700 leading-relaxed">{post.description}</p>
+            <h2 className="text-2xl font-semibold mb-2">
+              About This Opportunity
+            </h2>
+            <p className="text-base-content/90 leading-relaxed">
+              {post.description}
+            </p>
           </div>
 
           {/* Info Grid */}
           <div className="grid md:grid-cols-3 gap-6 mt-10">
-            <div className="p-5 rounded-xl border bg-gray-50 flex items-center gap-3">
+            <div className="p-5 rounded-xl border bg-base-200 flex items-center gap-3">
               <HiOutlineCalendar className="text-3xl text-red-500" />
               <div>
-                <p className="text-sm text-gray-500">Deadline</p>
+                <p className="text-sm text-base-content/70">Deadline</p>
                 <p className="font-semibold">
                   {new Date(post.deadline).toLocaleDateString()}
                 </p>
               </div>
             </div>
 
-            <div className="p-5 rounded-xl border bg-gray-50 flex items-center gap-3">
+            <div className="p-5 rounded-xl border bg-base-200 flex items-center gap-3">
               <FaUsers className="text-3xl text-blue-500" />
               <div>
-                <p className="text-sm text-gray-500">Volunteers Required</p>
+                <p className="text-sm text-base-content/70">
+                  Volunteers Required
+                </p>
                 <p className="font-semibold">{post.volunteersNeeded} People</p>
               </div>
             </div>
 
-            <div className="p-5 rounded-xl border bg-gray-50 flex items-center gap-3">
+            <div className="p-5 rounded-xl border bg-base-200 flex items-center gap-3">
               <HiOutlineLocationMarker className="text-3xl text-green-600" />
               <div>
-                <p className="text-sm text-gray-500">Location</p>
+                <p className="text-sm text-base-content/70">Location</p>
                 <p className="font-semibold">{post.location}</p>
               </div>
             </div>
@@ -102,9 +108,11 @@ const VolunteerPostDetails = () => {
 
           {/* Organizer Info */}
           <div className="mt-10">
-            <h2 className="text-2xl font-semibold mb-4">Organizer Information</h2>
-            <div className="flex items-center gap-4 p-5 bg-gray-50 rounded-xl border">
-              <div className="w-16 h-16 rounded-full overflow-hidden border">
+            <h2 className="text-2xl font-semibold mb-4">
+              Organizer Information
+            </h2>
+            <div className="flex items-center gap-4 p-5 bg-base-200 rounded-xl border border-base-200">
+              <div className="w-16 h-16 rounded-full overflow-hidden border border-base-200">
                 <img
                   src={post.organizer?.photo}
                   alt={post.organizer?.name}
@@ -114,7 +122,9 @@ const VolunteerPostDetails = () => {
 
               <div>
                 <p className="text-lg font-semibold">{post.organizer?.name}</p>
-                <p className="text-sm text-gray-600">{post.organizer?.email}</p>
+                <p className="text-sm text-base-content/80">
+                  {post.organizer?.email}
+                </p>
               </div>
             </div>
           </div>
@@ -123,7 +133,7 @@ const VolunteerPostDetails = () => {
           <div className="mt-10">
             <Link
               to={`/be-a-volunteer/${id}`}
-              className="btn btn-success btn-lg w-full md:w-auto px-10 text-lg shadow-md hover:scale-105 transition-all"
+              className="btn btn-success btn-lg w-full md:w-auto px-10 text-lg shadow-md hover:scale-105 transition-all rounded-full"
             >
               Be a Volunteer
             </Link>
